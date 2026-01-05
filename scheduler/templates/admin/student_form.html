@@ -1,0 +1,49 @@
+{% extends "base.html" %}
+{% block title %}{{ title }}{% endblock %}
+{% block content %}
+<div class="row justify-content-center">
+  <div class="col-lg-8">
+    <div class="card">
+      <div class="card-body">
+        <h5 class="card-title">{{ title }}</h5>
+        <form method="post">
+          {% csrf_token %}
+          <div class="row g-3">
+            <div class="col-md-6">
+              <label class="form-label">Name</label>
+              {{ form.name.as_widget(attrs={'class':'form-control'}) }}
+            </div>
+            <div class="col-md-6">
+              <label class="form-label">Email</label>
+              {{ form.email.as_widget(attrs={'class':'form-control'}) }}
+            </div>
+            <div class="col-md-6">
+              <label class="form-label">Telefon</label>
+              {{ form.phone.as_widget(attrs={'class':'form-control'}) }}
+            </div>
+            <div class="col-md-6">
+              <label class="form-label">Notizen</label>
+              {{ form.notes.as_widget(attrs={'class':'form-control', 'rows':3}) }}
+            </div>
+            <div class="col-md-6">
+              <label class="form-label">Passwort</label>
+              {{ form.password1.as_widget(attrs={'class':'form-control'}) }}
+            </div>
+            <div class="col-md-6">
+              <label class="form-label">Passwort bestätigen</label>
+              {{ form.password2.as_widget(attrs={'class':'form-control'}) }}
+            </div>
+          </div>
+          {% if form.non_field_errors %}
+            <div class="alert alert-danger mt-3">{{ form.non_field_errors }}</div>
+          {% endif %}
+          <div class="mt-3 d-flex justify-content-end gap-2">
+            <a class="btn btn-outline-secondary" href="{% url 'students_list' %}">Abbrechen</a>
+            <button type="submit" class="btn btn-primary">Speichern</button>
+          </div>
+        </form>
+      </div>
+    </div>
+  </div>
+</div>
+{% endblock %}
