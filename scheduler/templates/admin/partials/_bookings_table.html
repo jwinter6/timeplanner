@@ -1,0 +1,30 @@
+<div class="card">
+  <div class="card-body">
+    <h6 class="card-title">Buchungen</h6>
+    {% if bookings %}
+      <div class="table-responsive">
+        <table class="table table-sm align-middle">
+          <thead><tr><th>Schüler</th><th>Start</th><th>Ende</th><th>Status</th></tr></thead>
+          <tbody>
+            {% for booking in bookings %}
+            <tr>
+              <td>{{ booking.student.name }}</td>
+              <td>{{ booking.start_time }}</td>
+              <td>{{ booking.end_time }}</td>
+              <td>
+                {% if booking.canceled_at %}
+                  <span class="badge bg-secondary">Storniert</span>
+                {% else %}
+                  <span class="badge bg-success">Aktiv</span>
+                {% endif %}
+              </td>
+            </tr>
+            {% endfor %}
+          </tbody>
+        </table>
+      </div>
+    {% else %}
+      <div class="alert alert-info mb-0">Keine Buchungen für dieses Datum.</div>
+    {% endif %}
+  </div>
+</div>

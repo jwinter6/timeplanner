@@ -1,0 +1,69 @@
+{% extends "base.html" %}
+{% block title %}Schüler Details{% endblock %}
+{% block content %}
+<div class="d-flex justify-content-between align-items-center mb-3">
+  <div>
+    <h4 class="mb-0">{{ student.name }}</h4>
+    <div class="text-muted">{{ student.email }} | {{ student.phone }}</div>
+  </div>
+  <div class="d-flex gap-2">
+    <a class="btn btn-outline-secondary" href="{% url 'student_edit' student.pk %}">Bearbeiten</a>
+    <form method="post" action="{% url 'student_delete' student.pk %}">
+      {% csrf_token %}
+      <button type="submit" class="btn btn-outline-danger">Löschen</button>
+    </form>
+  </div>
+</div>
+<div class="row g-3">
+  <div class="col-lg-6">
+    <div class="card">
+      <div class="card-body">
+        <div class="d-flex justify-content-between align-items-center mb-2">
+          <h6 class="card-title mb-0">Buchungslinks</h6>
+          <a class="btn btn-primary btn-sm" href="{% url 'link_create' student.pk %}">Link erstellen</a>
+        </div>
+        {% if links %}
+          <ul class="list-group list-group-flush">
+            {% for item in links %}
+              <li class="list-group-item">
+                <div class="d-flex justify-content-between align-items-center">
+                  <div>
+                    <div>{{ item.url }}</div>
+                    <small class="text-muted">Datum: {{ item.obj.date }}{% if item.obj.expires_at %}, Ablauf: {{ item.obj.expires_at }}{% endif %}</small>
+                  </div>
+                  <span class="badge bg-secondary">{{ item.obj.use_count }} Nutzungen</span>
+                </div>
+              </li>
+            {% endfor %}
+          </ul>
+        {% else %}
+          <div class="alert alert-info mb-0">Noch keine Links.</div>
+        {% endif %}
+      </div>
+    </div>
+  </div>
+  <div class="col-lg-6">
+    <div class="card">
+      <div class="card-body">
+        <h6 class="card-title">Buchungen</h6>
+        {% if bookings %}
+          <ul class="list-group list-group-flush">
+            {% for booking in bookings %}
+              <li class="list-group-item d-flex justify-content-between">
+                <div>{{ booking.date }} {{ booking.start_time }} - {{ booking.end_time }}</div>
+                {% if booking.canceled_at %}
+                  <span class="badge bg-secondary">Storniert</span>
+                {% else %}
+                  <span class="badge bg-success">Aktiv</span>
+                {% endif %}
+              </li>
+            {% endfor %}
+          </ul>
+        {% else %}
+          <div class="alert alert-info mb-0">Keine Buchungen.</div>
+        {% endif %}
+      </div>
+    </div>
+  </div>
+</div>
+{% endblock %}

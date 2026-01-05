@@ -1,0 +1,9 @@
+<div id="booking-root">
+  {% include 'admin/partials/_alerts.html' %}
+  {% if not unlocked %}
+    {% include 'public/partials/_password_gate.html' %}
+  {% else %}
+    {% include 'public/partials/_my_booking.html' %}
+    {% include 'public/partials/_slots.html' %}
+  {% endif %}
+</div>

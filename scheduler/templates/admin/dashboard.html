@@ -1,0 +1,17 @@
+{% extends "base.html" %}
+{% block title %}Dashboard{% endblock %}
+{% block content %}
+<div class="d-flex justify-content-between align-items-center mb-3">
+  <div>
+    <h4 class="mb-0">Dashboard</h4>
+    <div class="text-muted">Datum: {{ date }}</div>
+  </div>
+  <form method="get" class="d-flex align-items-center gap-2">
+    <input type="date" name="date" value="{{ date|date:'Y-m-d' }}" class="form-control" />
+    <button class="btn btn-outline-primary" type="submit">Go</button>
+  </form>
+</div>
+<div id="day-summary">
+  {% include 'admin/partials/_day_summary.html' %}
+</div>
+{% endblock %}

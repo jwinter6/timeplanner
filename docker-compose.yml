@@ -1,0 +1,31 @@
+version: '3.9'
+
+services:
+  web:
+    build: .
+    command: gunicorn config.wsgi:application --bind 0.0.0.0:8000
+    ports:
+      - "8000:8000"
+    environment:
+      - DEBUG=False
+      - ALLOWED_HOSTS=*
+      - DATABASE_URL=sqlite:////app/data/db.sqlite3
+    volumes:
+      - sqlite_data:/app/data
+
+  db:
+    image: postgres:16
+    environment:
+      POSTGRES_DB: timeplanner
+      POSTGRES_USER: timeplanner
+      POSTGRES_PASSWORD: timeplanner
+    ports:
+      - "5432:5432"
+    volumes:
+      - pg_data:/var/lib/postgresql/data
+    profiles:
+      - postgres
+
+volumes:
+  sqlite_data:
+  pg_data:
