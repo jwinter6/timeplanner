@@ -1,0 +1,63 @@
+<div class="card mb-3">
+  <div class="card-body">
+    <h6 class="card-title">Deine Zeitfenster</h6>
+    {% if availability %}
+      <div class="text-muted small mb-3">Musiker-Zeitraum: {{ availability.start_time }} - {{ availability.end_time }}</div>
+      <form method="post" action="{% url 'public_availability_add' token=token %}" hx-post="{% url 'public_availability_add' token=token %}" hx-target="#booking-root" hx-swap="innerHTML" class="row g-2 align-items-end">
+        {% csrf_token %}
+        {{ window_form.date }}
+        <div class="col-md-3">
+          <label class="form-label">Start</label>
+          {{ window_form.start_time }}
+        </div>
+        <div class="col-md-3">
+          <label class="form-label">Ende</label>
+          {{ window_form.end_time }}
+        </div>
+        <div class="col-md-3">
+          <label class="form-label">Priorität (1-5)</label>
+          {{ window_form.priority }}
+        </div>
+        <div class="col-md-3">
+          <button class="btn btn-primary w-100" type="submit">Zeitfenster hinzufügen</button>
+        </div>
+      </form>
+      <div class="text-muted small mt-2">Zeitfenster müssen mindestens so lang sein wie die Unterrichtsdauer.</div>
+      {% if window_form.non_field_errors %}
+        <div class="alert alert-danger mt-3">{{ window_form.non_field_errors }}</div>
+      {% endif %}
+    {% else %}
+      <div class="alert alert-warning mb-0">Für diesen Tag ist noch keine Verfügbarkeit hinterlegt.</div>
+    {% endif %}
+  </div>
+</div>
+
+<div class="card">
+  <div class="card-body">
+    <h6 class="card-title">Eingetragene Zeitfenster</h6>
+    {% if availability_windows %}
+      <div class="table-responsive">
+        <table class="table table-sm align-middle">
+          <thead><tr><th>Start</th><th>Ende</th><th>Priorität</th><th></th></tr></thead>
+          <tbody>
+            {% for window in availability_windows %}
+            <tr>
+              <td>{{ window.start_time }}</td>
+              <td>{{ window.end_time }}</td>
+              <td><span class="badge bg-primary">P{{ window.priority }}</span></td>
+              <td class="text-end">
+                <form method="post" action="{% url 'public_availability_delete' token=token pk=window.pk %}" hx-post="{% url 'public_availability_delete' token=token pk=window.pk %}" hx-target="#booking-root" hx-swap="innerHTML">
+                  {% csrf_token %}
+                  <button class="btn btn-outline-danger btn-sm" type="submit">Entfernen</button>
+                </form>
+              </td>
+            </tr>
+            {% endfor %}
+          </tbody>
+        </table>
+      </div>
+    {% else %}
+      <div class="alert alert-info mb-0">Noch keine Zeitfenster hinterlegt.</div>
+    {% endif %}
+  </div>
+</div>

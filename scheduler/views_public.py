@@ -1,30 +1,29 @@
 from datetime import date as date_cls
+from django.core.exceptions import ValidationError
 from django.http import HttpResponseForbidden
 from django.shortcuts import render
 from django.views.decorators.http import require_POST
 from django.contrib import messages
 
-from .models import AvailabilityDay, Booking
+from .forms import StudentAvailabilityWindowForm
+from .models import AvailabilityDay, StudentAvailabilityWindow
 from .services import (
     BookingError,
-    book_slot_atomic,
-    cancel_booking_atomic,
     check_public_unlocked,
-    generate_slots,
     validate_token,
 )
 
 
-def _render_state(request, link, alert_message=None, alert_level="info"):
+def _render_state(request, link, alert_message=None, alert_level="info", window_form=None):
     availability = AvailabilityDay.objects.filter(date=link.date).first()
-    my_booking = Booking.objects.filter(student=link.student, date=link.date, canceled_at__isnull=True).first()
-    slots = generate_slots(availability) if availability else []
+    windows = StudentAvailabilityWindow.objects.filter(student=link.student, date=link.date).order_by("priority", "start_time")
+    form = window_form or StudentAvailabilityWindowForm(initial={"date": link.date, "priority": 1})
     context = {
         "token": link.token,
         "link": link,
         "availability": availability,
-        "slots": slots,
-        "my_booking": my_booking,
+        "availability_windows": windows,
+        "window_form": form,
         "unlocked": check_public_unlocked(request, link.token),
         "alert_message": alert_message,
         "alert_level": alert_level,
@@ -39,8 +38,8 @@ def book_home(request, token):
         return render(request, "public/book.html", {"token": token, "error": str(exc)})
     unlocked = check_public_unlocked(request, token)
     availability = AvailabilityDay.objects.filter(date=link.date).first()
-    slots = generate_slots(availability) if availability else []
-    my_booking = Booking.objects.filter(student=link.student, date=link.date, canceled_at__isnull=True).first()
+    windows = StudentAvailabilityWindow.objects.filter(student=link.student, date=link.date).order_by("priority", "start_time")
+    form = StudentAvailabilityWindowForm(initial={"date": link.date, "priority": 1})
     return render(
         request,
         "public/book.html",
@@ -48,8 +47,8 @@ def book_home(request, token):
             "token": token,
             "link": link,
             "availability": availability,
-            "slots": slots,
-            "my_booking": my_booking,
+            "availability_windows": windows,
+            "window_form": form,
             "unlocked": unlocked,
         },
     )
@@ -78,42 +77,35 @@ def slots_partial(request, token):
         return HttpResponseForbidden("Zugangscode benötigt")
     return _render_state(request, link)
 
-
 @require_POST
-def book_slot(request, token):
+def availability_add(request, token):
     try:
         link = validate_token(token)
     except BookingError as exc:
         return HttpResponseForbidden(str(exc))
     if not check_public_unlocked(request, token):
         return HttpResponseForbidden("Zugangscode benötigt")
-    start_time = request.POST.get("start_time")
-    if not start_time:
-        return _render_state(request, link, alert_message="Kein Slot gewählt.", alert_level="danger")
-    availability = AvailabilityDay.objects.filter(date=link.date).first()
-    if not availability:
-        return _render_state(request, link, alert_message="Keine Verfügbarkeit hinterlegt.", alert_level="danger")
-    try:
-        booking = book_slot_atomic(link.student, link.date, start_time, availability)
-        if link.is_single_use:
-            link.consume()
-        return _render_state(request, link, alert_message="Slot gebucht.", alert_level="success")
-    except BookingError as exc:
-        return _render_state(request, link, alert_message=str(exc), alert_level="danger")
-    except Exception:
-        return _render_state(request, link, alert_message="Buchung fehlgeschlagen.", alert_level="danger")
+    form = StudentAvailabilityWindowForm(request.POST)
+    form.instance.student = link.student
+    form.instance.date = link.date
+    if form.is_valid():
+        form.save()
+        messages.success(request, "Zeitraum gespeichert.")
+        return _render_state(request, link, alert_message="Zeitraum gespeichert.", alert_level="success")
+    return _render_state(request, link, alert_message="Bitte korrigieren.", alert_level="danger", window_form=form)
 
 
 @require_POST
-def cancel_booking(request, token):
+def availability_delete(request, token, pk):
     try:
         link = validate_token(token)
     except BookingError as exc:
         return HttpResponseForbidden(str(exc))
     if not check_public_unlocked(request, token):
         return HttpResponseForbidden("Zugangscode benötigt")
-    try:
-        cancel_booking_atomic(link.student, link.date)
-        return _render_state(request, link, alert_message="Buchung storniert.", alert_level="success")
-    except BookingError as exc:
-        return _render_state(request, link, alert_message=str(exc), alert_level="danger")
+    window = StudentAvailabilityWindow.objects.filter(pk=pk, student=link.student, date=link.date).first()
+    if window:
+        window.delete()
+        messages.success(request, "Zeitraum entfernt.")
+        return _render_state(request, link, alert_message="Zeitraum entfernt.", alert_level="success")
+    return _render_state(request, link, alert_message="Zeitraum nicht gefunden.", alert_level="danger")

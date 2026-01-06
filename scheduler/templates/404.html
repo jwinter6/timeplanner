@@ -1,0 +1,40 @@
+{% extends "base.html" %}
+{% block title %}Timeplanner{% endblock %}
+{% block content %}
+<div class="row justify-content-center">
+  <div class="col-lg-8">
+    <div class="card">
+      <div class="card-body">
+        <h3 class="card-title">Willkommen bei Timeplanner</h3>
+        <p class="text-muted">Die Seite wurde nicht gefunden, aber hier ist ein kurzer Einblick in die App.</p>
+        <div class="row g-3 mt-3">
+          <div class="col-md-6">
+            <div class="border rounded p-3 h-100">
+              <h6>Fuer Musiker</h6>
+              <ul class="mb-0">
+                <li>Verfuegbarkeit pro Tag definieren</li>
+                <li>Rueckmeldungen der Schueler sammeln</li>
+                <li>Tagesplaene erzeugen und anpassen</li>
+              </ul>
+            </div>
+          </div>
+          <div class="col-md-6">
+            <div class="border rounded p-3 h-100">
+              <h6>Fuer Schueler</h6>
+              <ul class="mb-0">
+                <li>Mehrere Zeitfenster mit Prioritaet angeben</li>
+                <li>Schnelle Rueckmeldung ueber Link</li>
+                <li>Klare Uebersicht der eigenen Angaben</li>
+              </ul>
+            </div>
+          </div>
+        </div>
+        <div class="mt-4 d-flex gap-2">
+          <a class="btn btn-primary" href="/dashboard/">Zum Dashboard</a>
+          <a class="btn btn-outline-secondary" href="/login/">Login</a>
+        </div>
+      </div>
+    </div>
+  </div>
+</div>
+{% endblock %}

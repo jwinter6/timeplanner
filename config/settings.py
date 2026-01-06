@@ -91,5 +91,6 @@ DEFAULT_AUTO_FIELD = "django.db.models.BigAutoField"
 
 LOGIN_REDIRECT_URL = "/dashboard/"
 LOGOUT_REDIRECT_URL = "/login/"
+LOGIN_URL = "/login/"
 
 HTMX_CSRF_HEADER_NAME = "X-CSRFToken"

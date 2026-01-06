@@ -12,6 +12,7 @@ class Student(models.Model):
     email = models.EmailField()
     phone = models.CharField(max_length=50, blank=True)
     notes = models.TextField(blank=True)
+    lesson_minutes = models.PositiveIntegerField(default=30)
     booking_password_hash = models.TextField()
     created_at = models.DateTimeField(auto_now_add=True)
 
@@ -109,3 +110,29 @@ class Booking(models.Model):
         else:
             self.canceled_at = timezone.now()
             self.save(update_fields=["canceled_at"])
+
+
+class StudentAvailabilityWindow(models.Model):
+    student = models.ForeignKey(Student, on_delete=models.CASCADE, related_name="availability_windows")
+    date = models.DateField()
+    start_time = models.TimeField()
+    end_time = models.TimeField()
+    priority = models.PositiveSmallIntegerField(default=1)
+    created_at = models.DateTimeField(auto_now_add=True)
+
+    class Meta:
+        ordering = ["date", "priority", "start_time"]
+
+    def __str__(self):
+        return f"{self.student} {self.date} {self.start_time}-{self.end_time} (P{self.priority})"
+
+    def clean(self):
+        if self.start_time >= self.end_time:
+            raise ValidationError("Startzeit muss vor Endzeit liegen")
+        duration_minutes = int((datetime.combine(self.date, self.end_time) - datetime.combine(self.date, self.start_time)).total_seconds() / 60)
+        if duration_minutes < self.student.lesson_minutes:
+            raise ValidationError("Der Zeitraum ist kürzer als die Unterrichtsdauer")
+        availability = AvailabilityDay.objects.filter(date=self.date).first()
+        if availability:
+            if self.start_time < availability.start_time or self.end_time > availability.end_time:
+                raise ValidationError("Zeitraum liegt außerhalb der Verfügbarkeit des Musikers")

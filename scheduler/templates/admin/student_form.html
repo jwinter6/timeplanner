@@ -11,27 +11,31 @@
           <div class="row g-3">
             <div class="col-md-6">
               <label class="form-label">Name</label>
-              {{ form.name.as_widget(attrs={'class':'form-control'}) }}
+              {{ form.name }}
             </div>
             <div class="col-md-6">
               <label class="form-label">Email</label>
-              {{ form.email.as_widget(attrs={'class':'form-control'}) }}
+              {{ form.email }}
             </div>
             <div class="col-md-6">
               <label class="form-label">Telefon</label>
-              {{ form.phone.as_widget(attrs={'class':'form-control'}) }}
+              {{ form.phone }}
+            </div>
+            <div class="col-md-6">
+              <label class="form-label">Unterrichtsdauer (Min.)</label>
+              {{ form.lesson_minutes }}
             </div>
             <div class="col-md-6">
               <label class="form-label">Notizen</label>
-              {{ form.notes.as_widget(attrs={'class':'form-control', 'rows':3}) }}
+              {{ form.notes }}
             </div>
             <div class="col-md-6">
               <label class="form-label">Passwort</label>
-              {{ form.password1.as_widget(attrs={'class':'form-control'}) }}
+              {{ form.password1 }}
             </div>
             <div class="col-md-6">
               <label class="form-label">Passwort bestätigen</label>
-              {{ form.password2.as_widget(attrs={'class':'form-control'}) }}
+              {{ form.password2 }}
             </div>
           </div>
           {% if form.non_field_errors %}

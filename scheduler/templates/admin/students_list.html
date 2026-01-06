@@ -9,19 +9,20 @@
   <div class="card-body">
     <div class="table-responsive">
       <table class="table align-middle">
-        <thead><tr><th>Name</th><th>Email</th><th>Telefon</th><th></th></tr></thead>
+        <thead><tr><th>Name</th><th>Email</th><th>Telefon</th><th>Dauer</th><th></th></tr></thead>
         <tbody>
           {% for student in students %}
           <tr>
             <td>{{ student.name }}</td>
             <td>{{ student.email }}</td>
             <td>{{ student.phone }}</td>
+            <td>{{ student.lesson_minutes }} Min.</td>
             <td class="text-end">
               <a class="btn btn-outline-secondary btn-sm" href="{% url 'student_detail' student.pk %}">Details</a>
             </td>
           </tr>
           {% empty %}
-          <tr><td colspan="4" class="text-center text-muted">Keine Schüler angelegt.</td></tr>
+          <tr><td colspan="5" class="text-center text-muted">Keine Schüler angelegt.</td></tr>
           {% endfor %}
         </tbody>
       </table>

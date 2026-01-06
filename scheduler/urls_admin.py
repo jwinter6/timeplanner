@@ -13,4 +13,8 @@ urlpatterns = [
     path("students/<int:pk>/delete/", views_admin.student_delete, name="student_delete"),
     path("students/<int:pk>/links/create/", views_admin.link_create, name="link_create"),
     path("availability/save/", views_admin.save_availability, name="admin_availability_save"),
+    path("schedule/apply/", views_admin.apply_suggestion, name="admin_apply_suggestion"),
+    path("bookings/<int:pk>/update/", views_admin.update_booking_time, name="admin_update_booking_time"),
+    path("links/create/", views_admin.create_day_links, name="admin_create_day_links"),
+    path("plan/pdf/", views_admin.download_day_plan_pdf, name="admin_day_plan_pdf"),
 ]

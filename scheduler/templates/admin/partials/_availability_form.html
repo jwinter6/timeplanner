@@ -1,28 +1,28 @@
 <div class="card mb-3">
   <div class="card-body">
     <h6 class="card-title">Verfügbarkeit</h6>
-    <form hx-post="{% url 'admin_availability_save' %}?date={{ date }}" hx-target="#day-summary" hx-swap="outerHTML">
+    <form hx-post="{% url 'admin_availability_save' %}" hx-target="#day-summary" hx-swap="outerHTML">
       {% csrf_token %}
       <div class="row g-2">
         <div class="col-md-3">
           <label class="form-label">Datum</label>
-          {{ availability_form.date.as_widget(attrs={'class':'form-control'}) }}
+          {{ availability_form.date }}
         </div>
         <div class="col-md-3">
           <label class="form-label">Start</label>
-          {{ availability_form.start_time.as_widget(attrs={'class':'form-control'}) }}
+          {{ availability_form.start_time }}
         </div>
         <div class="col-md-3">
           <label class="form-label">Ende</label>
-          {{ availability_form.end_time.as_widget(attrs={'class':'form-control'}) }}
+          {{ availability_form.end_time }}
         </div>
         <div class="col-md-3">
           <label class="form-label">Slot (Min.)</label>
-          {{ availability_form.slot_minutes.as_widget(attrs={'class':'form-control'}) }}
+          {{ availability_form.slot_minutes }}
         </div>
         <div class="col-md-3">
           <label class="form-label">Puffer (Min.)</label>
-          {{ availability_form.buffer_minutes.as_widget(attrs={'class':'form-control'}) }}
+          {{ availability_form.buffer_minutes }}
         </div>
       </div>
       <div class="mt-3 d-flex justify-content-end">

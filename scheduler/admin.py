@@ -1,5 +1,5 @@
 from django.contrib import admin
-from .models import AvailabilityDay, Booking, BookingLink, Student
+from .models import AvailabilityDay, Booking, BookingLink, Student, StudentAvailabilityWindow
 
 
 @admin.register(Student)
@@ -20,3 +20,8 @@ class BookingLinkAdmin(admin.ModelAdmin):
 @admin.register(Booking)
 class BookingAdmin(admin.ModelAdmin):
     list_display = ("student", "date", "start_time", "end_time", "canceled_at")
+
+
+@admin.register(StudentAvailabilityWindow)
+class StudentAvailabilityWindowAdmin(admin.ModelAdmin):
+    list_display = ("student", "date", "start_time", "end_time", "priority", "created_at")

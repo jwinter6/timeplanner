@@ -4,7 +4,7 @@
 <div class="d-flex justify-content-between align-items-center mb-3">
   <div>
     <h4 class="mb-0">{{ student.name }}</h4>
-    <div class="text-muted">{{ student.email }} | {{ student.phone }}</div>
+    <div class="text-muted">{{ student.email }} | {{ student.phone }} | {{ student.lesson_minutes }} Min.</div>
   </div>
   <div class="d-flex gap-2">
     <a class="btn btn-outline-secondary" href="{% url 'student_edit' student.pk %}">Bearbeiten</a>
@@ -45,12 +45,15 @@
   <div class="col-lg-6">
     <div class="card">
       <div class="card-body">
-        <h6 class="card-title">Buchungen</h6>
+        <h6 class="card-title">Buchungshistorie</h6>
         {% if bookings %}
           <ul class="list-group list-group-flush">
             {% for booking in bookings %}
               <li class="list-group-item d-flex justify-content-between">
-                <div>{{ booking.date }} {{ booking.start_time }} - {{ booking.end_time }}</div>
+                <div>
+                  <div>{{ booking.date }} {{ booking.start_time }} - {{ booking.end_time }}</div>
+                  <div class="text-muted small">Gebucht am {{ booking.created_at }}</div>
+                </div>
                 {% if booking.canceled_at %}
                   <span class="badge bg-secondary">Storniert</span>
                 {% else %}

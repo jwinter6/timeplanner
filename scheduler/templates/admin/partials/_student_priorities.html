@@ -1,0 +1,36 @@
+<div class="card mb-3">
+  <div class="card-body">
+    <h6 class="card-title">Prioritaeten pro Schueler</h6>
+    {% if student_window_rows %}
+      <div class="accordion" id="studentPriorityAccordion">
+        {% for row in student_window_rows %}
+        <div class="accordion-item">
+          <h2 class="accordion-header" id="heading-{{ forloop.counter }}">
+            <button class="accordion-button collapsed" type="button" data-bs-toggle="collapse" data-bs-target="#collapse-{{ forloop.counter }}" aria-expanded="false" aria-controls="collapse-{{ forloop.counter }}">
+              {{ row.student.name }}
+            </button>
+          </h2>
+          <div id="collapse-{{ forloop.counter }}" class="accordion-collapse collapse" aria-labelledby="heading-{{ forloop.counter }}" data-bs-parent="#studentPriorityAccordion">
+            <div class="accordion-body">
+              {% if row.windows %}
+                <ul class="list-group list-group-flush">
+                  {% for window in row.windows %}
+                    <li class="list-group-item d-flex justify-content-between align-items-center">
+                      <div>{{ window.start_time }} - {{ window.end_time }}</div>
+                      <span class="badge bg-primary">P{{ window.priority }}</span>
+                    </li>
+                  {% endfor %}
+                </ul>
+              {% else %}
+                <div class="text-muted">Keine Zeitfenster eingetragen.</div>
+              {% endif %}
+            </div>
+          </div>
+        </div>
+        {% endfor %}
+      </div>
+    {% else %}
+      <div class="alert alert-info mb-0">Noch keine Schueler vorhanden.</div>
+    {% endif %}
+  </div>
+</div>

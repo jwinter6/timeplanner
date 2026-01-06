@@ -1,0 +1,54 @@
+<div class="row g-3 mb-3">
+  <div class="col-lg-4">
+    <div class="card h-100">
+      <div class="card-body">
+        <h6 class="card-title">Zeitfenster-Status</h6>
+        <div class="d-flex justify-content-between align-items-center mb-2">
+          <div class="fw-semibold">Eingegangen</div>
+          <span class="badge bg-success">{{ students_with_windows|length }} / {{ students_total }}</span>
+        </div>
+        <div class="progress" role="progressbar" aria-label="Status" aria-valuenow="{{ students_with_windows|length }}" aria-valuemin="0" aria-valuemax="{{ students_total }}">
+          {% if students_total %}
+            {% widthratio students_with_windows|length students_total 100 as progress %}
+            <div class="progress-bar" style="width: {{ progress }}%"></div>
+          {% else %}
+            <div class="progress-bar" style="width: 0%"></div>
+          {% endif %}
+        </div>
+        <div class="text-muted small mt-2">Fehlend: {{ missing_students|length }}</div>
+      </div>
+    </div>
+  </div>
+  <div class="col-lg-4">
+    <div class="card h-100">
+      <div class="card-body">
+        <h6 class="card-title">Fehlende Rückmeldungen</h6>
+        {% if missing_students %}
+          <ul class="list-unstyled mb-0">
+            {% for student in missing_students %}
+              <li class="d-flex align-items-center mb-1"><span class="badge bg-warning text-dark me-2">Offen</span>{{ student.name }}</li>
+            {% endfor %}
+          </ul>
+        {% else %}
+          <div class="alert alert-success mb-0">Alle Schüler haben Zeitfenster eingetragen.</div>
+        {% endif %}
+      </div>
+    </div>
+  </div>
+  <div class="col-lg-4">
+    <div class="card h-100">
+      <div class="card-body">
+        <h6 class="card-title">Eingegangene Schüler</h6>
+        {% if students_with_windows %}
+          <ul class="list-unstyled mb-0">
+            {% for student in students_with_windows %}
+              <li class="d-flex align-items-center mb-1"><span class="badge bg-primary me-2">OK</span>{{ student.name }}</li>
+            {% endfor %}
+          </ul>
+        {% else %}
+          <div class="alert alert-info mb-0">Noch keine Zeitfenster eingegangen.</div>
+        {% endif %}
+      </div>
+    </div>
+  </div>
+</div>
